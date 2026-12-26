@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Malik Oil | Accounting Studio</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<aside><div class="brand"><div class="mark">M</div><div><strong>Malik Oil</strong><small>EXPELLERS · EST. 1970</small></div></div>
+<div class="navlabel">WORKSPACE</div>
+<nav><button class="nav active" data-page="overview"><span>▦</span> Overview</button><button class="nav" data-page="entries"><span>▤</span> Transactions</button><button class="nav" data-page="reports"><span>▥</span> Reports</button><button class="nav" data-page="workchat"><span>✧</span> AI accountant</button><button class="nav" data-page="assistant"><span>✧</span> Entry assistant</button><button class="nav" data-page="stock"><span>▧</span> Stock & production</button><button class="nav" data-page="scan"><span>▤</span> Bill scanning</button><button class="nav" data-page="accounts"><span>≡</span> Account balances</button></nav>
+<div class="sidefoot"><div class="avatar">MO</div><div><b>Malik Oil</b><small>Local workspace</small></div></div></aside>
+<main><header><div><div class="eyebrow">MALIK OIL / ACCOUNTING</div><h1 id="heading">Overview</h1></div><button class="primary" id="new">＋ New entry</button></header>
+<div id="notice" role="status" aria-live="polite"></div>
+<section id="overview" class="page">
+<div class="hero"><div><div class="eyebrow gold">BUSINESS OVERVIEW</div><h2>Your accounting workspace</h2><p>Daily sales, expenses and purchases in one place.</p></div><div class="heroart" aria-hidden="true"><svg viewBox="0 0 120 120"><path d="M60 9 C48 31 25 51 25 75 A35 35 0 0 0 95 75 C95 51 72 31 60 9Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M40 77 Q40 94 57 98" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div></div>
+<div id="metrics" class="metrics"></div>
+<div class="panel"><div class="panelhead"><div><div class="eyebrow">LEDGER ACTIVITY</div><h2>Recent transactions</h2></div><button class="link" data-go="entries">View all →</button></div><div id="recent"></div></div>
+</section>
+<section id="entries" class="page" hidden><div class="panel"><div class="panelhead"><div><div class="eyebrow">RECORDS</div><h2>Transactions</h2></div><select id="filter" aria-label="Filter status"><option value="all">All statuses</option><option value="draft">Drafts</option><option value="posted">Posted</option><option value="reversed">Reversed</option></select></div><div id="all"></div></div></section>
+<section id="reports" class="page" hidden><div class="panel"><div class="eyebrow">REPORTING</div><h2>Period summary</h2><div class="dates"><label>From<input type="date" id="from"></label><label>To<input type="date" id="to"></label><button id="export" class="secondary">Export CSV</button></div><div id="report"></div><p class="muted">Profit is unavailable until inventory costs, production, returns and all expenses are recorded.</p></div></section>
+<section id="workchat" class="page" hidden>
+<div class="panel chatpanel"><div class="panelhead"><div><div class="eyebrow">MALIK OIL ASSISTANT</div><h2>Accountant chat</h2></div><button class="secondary" id="newChat">New chat</button></div>
+<p class="muted">Sale reports poochein, stock dekhein ya bill attach karke entry tayyar karwayein.</p>
+<div id="conversation" class="conversation" role="log" aria-live="polite"></div>
+<div class="suggestions"><button class="mini" data-prompt="Aaj ki sale report dikhao">Today's sales</button><button class="mini" data-prompt="Stock report dikhao">Stock report</button><button class="mini" data-prompt="Pichlay mahine ki expense report dikhao">Last month expenses</button></div>
+<form id="workForm"><label>Message<textarea id="workMessage" placeholder="Apna sawal likhein ya bill attach karein"></textarea></label>
+<div class="actions"><label class="filebutton">Attach bill / photo<input id="workFile" type="file" accept="image/png,image/jpeg,image/webp,application/pdf"></label><button type="button" class="secondary" id="workVoice">Voice input</button><button class="primary" id="sendWork">Send</button></div>
+<p class="muted" id="fileName"></p>
+<label class="check"><input id="workGemini" type="checkbox"> Use Gemini for this message</label>
+<p class="muted">When selected, the message, recent chat history and extracted bill text are sent to Google. Avoid confidential information. Entries require your review.</p>
+</form><p id="workStatus" role="status"></p></div></section>
+<section id="assistant"  class="page" hidden><div class="panel"><div class="eyebrow">LOCAL TEXT INTERPRETER</div><h2>Entry assistant</h2><p>Roman Urdu, Urdu or English mein aaj ki entry likhein. Har proposal save karne se pehle check karein.</p><form id="chat"><label>Your message<textarea id="message" required placeholder="Aaj ki total sale 35000 rupay hai."></textarea></label><div class="actions"><button class="primary">Prepare proposal</button><button type="button" class="secondary" id="voice">Local voice input</button></div>
+<label>Recognition language<select id="voiceLang"><option value="ur-PK">Urdu</option><option value="en-PK">English (Pakistan)</option><option value="en-US">English</option></select></label>
+<label class="check"><input type="checkbox" id="useAI"> Send this message to Gemini for interpretation</label><p class="muted">Gemini sends the message to Google when selected. Avoid confidential details. Local voice requires browser on-device recognition support.</p></form><div id="reply" role="status"></div></div></section>
+<section id="stock" class="page" hidden>
+<div class="panel"><div class="eyebrow">INVENTORY</div><h2>Stock balances</h2><div id="stockTable"></div></div>
+<div class="panel"><h2>Add product</h2><form id="productForm" class="formgrid"><label>Product name<input name="name" required placeholder="Sarson oil"></label><label>Unit<select name="unit"><option>kg</option><option>litre</option><option>piece</option><option>bag</option></select></label><label>Category<select name="category"><option value="raw">Raw material</option><option value="oil">Finished oil</option><option value="by-product">By-product</option><option value="packaging">Packaging</option><option value="other">Other</option></select></label><button class="primary">Add product</button></form></div>
+<div class="panel"><h2>Stock movement / production</h2><p class="muted">Enter measured quantities in each product's own unit. Production requires at least one input and one output.</p>
+<form id="stockForm"><div class="formgrid"><label>Movement type<select name="kind"><option value="opening">Opening stock</option><option value="in">Stock in</option><option value="out">Stock out</option><option value="production">Production batch</option></select></label><label>Date<input type="date" name="date" required></label></div>
+<div id="moveRows"></div><button type="button" id="addMove" class="secondary">Add line</button><label>Notes / wastage details<input name="note"></label><button class="primary">Review movement</button></form></div>
+<div class="panel"><h2>Batch history</h2><div id="batchTable"></div></div></section>
+<section id="scan" class="page" hidden><div class="panel"><div class="eyebrow">LOCAL BILL READER</div><h2>Scan a bill</h2><p class="muted">Choose a clear image or text PDF up to 8 MB. English image OCR runs locally. For scanned PDFs, upload page photos.</p>
+<label>Bill file<input id="billFile" type="file" accept="image/png,image/jpeg,image/webp,application/pdf"></label>
+<div id="billPreview"></div><button id="readBill" class="primary">Read bill</button><p id="scanStatus" role="status"></p>
+<label>Extracted text<textarea id="billText"></textarea></label><button id="billDraft" class="secondary">Prepare accounting draft</button></div></section>
+<section id="accounts"  class="page" hidden><div class="panel"><div class="eyebrow">POSTED JOURNALS</div><h2>Account balances</h2><div id="balances"></div><p class="muted">Unallocated settlement represents entries without a confirmed payment method.</p></div><div class="panel"><h2>Recent audit events</h2><div id="events"></div></div></section>
+<footer>Malik Oil · PKR · Local pilot</footer></main>
+<dialog id="modal"><form id="entryForm"><div class="panelhead"><h2>Prepare entry</h2><button type="button" class="link" id="close">Close ×</button></div>
+<div class="formgrid"><label>Type<select name="kind"><option value="sale">Daily sales total</option><option value="expense">Expense</option><option value="purchase">Purchase</option><option value="receipt">Customer receipt</option><option value="payment">Supplier payment</option></select></label><label>Date<input name="date" type="date" required></label>
+<label>Amount (PKR)<input name="amount" inputmode="decimal" placeholder="35000" required></label><label>Settlement<select name="settlement"><option value="unknown">Not provided</option><option value="cash">Cash</option><option value="bank">Bank</option><option value="credit">Credit</option></select></label></div>
+<label>Customer / supplier (if known)<input name="party" maxlength="150"></label><label>Notes<input name="note" maxlength="500" placeholder="Optional description"></label>
+<p class="muted">Daily sales stay consolidated unless details are supplied. Unknown settlement stays unallocated.</p><button class="primary">Save draft for review</button></form></dialog>
+<script type="module" src="/app.js"></script></body></html>
+
